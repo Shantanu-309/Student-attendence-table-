@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Attendance & Performance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Poppins', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ink: { DEFAULT: '#0f172a', muted: '#64748b' },
+          },
+          boxShadow: {
+            card: '0 4px 24px -4px rgba(99, 102, 241, 0.12), 0 8px 32px -8px rgba(15, 23, 42, 0.08)',
+            'card-hover': '0 12px 40px -8px rgba(99, 102, 241, 0.18), 0 16px 48px -12px rgba(15, 23, 42, 0.1)',
+            glow: '0 0 0 1px rgba(99, 102, 241, 0.08), 0 4px 20px rgba(99, 102, 241, 0.06)',
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.35s ease-out forwards',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .text-balance { text-wrap: balance; }
+    }
+  </style>
+</head>
+<body class="min-h-full bg-gradient-to-br from-slate-50 via-indigo-50/30 to-cyan-50/40 font-sans text-slate-800 antialiased">
+  <div class="min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 border-b border-indigo-100/80 bg-white/75 backdrop-blur-md shadow-sm shadow-indigo-500/5">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3 md:px-5">
+        <a href="#" class="group flex items-center gap-3 rounded-xl pr-2 transition-transform duration-200 hover:scale-[1.02]" data-nav="dashboard">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 shadow-lg shadow-indigo-500/30 ring-2 ring-white" aria-hidden="true">
+            <svg class="h-5 w-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+          </span>
+          <span class="font-display text-lg font-semibold tracking-tight text-slate-900">School Tracker</span>
+        </a>
+        <nav class="relative flex w-full flex-col md:w-auto md:flex-row md:items-center" aria-label="Main">
+          <button type="button" class="mb-2 flex h-11 w-11 items-center justify-center self-end rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm md:hidden" id="navToggle" aria-expanded="false" aria-label="Open menu">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <ul class="nav-list hidden w-full flex-col gap-1 rounded-2xl border border-slate-200/80 bg-white/90 p-2 shadow-card md:flex md:w-auto md:flex-row md:border-0 md:bg-transparent md:p-0 md:shadow-none" id="navList">
+            <li><a href="#" data-nav="dashboard" class="nav-link block rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 md:inline-block">Dashboard</a></li>
+            <li><a href="#" data-nav="students" class="nav-link block rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 md:inline-block">Students</a></li>
+            <li><a href="#" data-nav="attendance" class="nav-link block rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 md:inline-block">Attendance</a></li>
+            <li><a href="#" data-nav="performance" class="nav-link block rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 md:inline-block">Performance</a></li>
+            <li><a href="#" data-nav="report" class="nav-link block rounded-full px-4 py-2.5 text-sm font-medium text-slate-600 transition-all duration-200 hover:bg-indigo-50 hover:text-indigo-700 md:inline-block">Report</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div id="toast" class="fixed bottom-6 right-6 z-[100] max-w-sm translate-y-2 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-medium text-white opacity-0 shadow-2xl shadow-slate-900/30 transition-all duration-300 pointer-events-none" role="status" aria-live="polite"></div>
+
+    <main id="app" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 pb-12 animate-fade-in md:px-5"></main>
+  </div>
+
+  <script type="module" src="/js/app.js?v=3"></script>
+</body>
+</html>
